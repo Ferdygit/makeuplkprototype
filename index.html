@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup.lk | Premium Artistry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Dark Theme Variables */
+        :root {
+            --bg-main: #050505;       /* Deep Black */
+            --bg-secondary: #121212;  /* Slightly lighter black for sections */
+            --text-main: #ffffff;     /* White for headings */
+            --text-muted: #a0a0a0;    /* Gray/White for paragraphs */
+            --accent-red: #b71c1c;    /* Deep elegant red (used minimally) */
+        }
+        
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for single page */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            margin: 0 0 20px 0;
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-main);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-red);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: var(--accent-red);
+            font-size: 50px;
+            line-height: 0;
+            vertical-align: middle;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--text-main);
+            padding: 12px 35px;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+            border: 1px solid var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        /* Header / Nav */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background-color: rgba(5, 5, 5, 0.95); /* Glassmorphism touch */
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-red);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        nav ul li a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 0;
+            margin-top: 0;
+            /* Placeholder for Hero Image */
+            background: linear-gradient(rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.9)), url('https://placehold.co/1920x1080/111111/333333?text=High+End+Dark+Beauty+Shot') center/cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            background-color: var(--bg-main);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .grid-item {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            background-color: var(--bg-secondary);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: all 0.5s ease;
+            filter: grayscale(100%); /* Premium artistic touch */
+        }
+
+        .grid-item:hover img {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .item-title {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .service-card {
+            padding: 40px 20px;
+            border: 1px solid #222;
+            transition: border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-red);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--bg-main);
+            display: flex;
+            align-items: center;
+        }
+
+        .about-flex {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 500px;
+            background: url('https://placehold.co/600x800/111111/333333?text=Priyantha+Portrait') center/cover;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--bg-main);
+            border: 1px solid #222;
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-red);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-main);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-flex {
+                flex-direction: column;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                display: none; /* Simple mobile hide for blueprint */
+            }
+            .hero-content h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">Makeup<span>.</span>lk</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container hero-content">
+            <h1>Mastering The Art of Beauty</h1>
+            <p>Elevating standards in Film, Fashion, and Bridal aesthetics across Sri Lanka and globally.</p>
+            <a href="#contact" class="btn-primary">Book an Appointment</a>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Selected Works <span>.</span></h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <img src="https://placehold.co/600x800/111/333?text=Bridal+Look" alt="Bridal">
+                    <div class="item-title">Bridal</div>
+                </div>
+                <div class="grid-item">
+                    <img src="https://placehold.co/600x800/111/333?text=Cinematic+Makeup" alt="Film">
+                    <div class="item-title">Film & TV</div>
+                </div>
+                <div class="grid-item">
+                    <img src="https://placehold.co/600x800/111/333?text=High+Fashion" alt="Fashion">
+                    <div class="item-title">Editorial</div>
+                </div>
+                <div class="grid-item">
+                    <img src="https://placehold.co/600x800/111/333?text=Theatrical" alt="Theatre">
+                    <div class="item-title">Theatre</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Expertise <span>.</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Bridal Artistry</h3>
+                    <p>Bespoke bridal makeup tailored for your special day, ensuring a flawless and long-lasting look.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Film & Commercials</h3>
+                    <p>Professional SFX and screen-ready makeup optimized for high-definition cameras and harsh lighting.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Masterclasses</h3>
+                    <p>Exclusive training sessions for aspiring artists to master advanced techniques and industry secrets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container about-flex">
+            <div class="about-image"></div>
+            <div class="about-text">
+                <h2>Priyantha Dissanayaka</h2>
+                <p>With over two decades of dedicated experience, Priyantha Dissanayaka stands at the forefront of Sri Lanka's professional makeup industry. His visionary approach combines classical techniques with modern trends.</p>
+                <p>Having collaborated with top-tier directors, celebrities, and fashion houses, his portfolio is a testament to his versatility and unwavering commitment to perfection.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch <span>.</span></h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="5" placeholder="Tell us about your project or inquiry..." required></textarea>
+                <button type="submit" class="btn-primary" style="cursor: pointer; background: transparent;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Makeup.lk & Priyantha Dissanayaka. Engineered for Excellence.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
